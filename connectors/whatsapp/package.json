@@ -1,0 +1,8 @@
+{
+  "name": "connector-whatsapp",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "baileys": "7.2.4"
+  }
+}

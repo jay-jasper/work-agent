@@ -1,0 +1,20 @@
+{
+  "name": "rocketchat",
+  "title": "Rocket.Chat",
+  "group": "own",
+  "about": "你所在的频道、群和私聊，每分钟查一次。不会让你显示成在线。端到端加密的房间只知道来了消息，看不到内容。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://docs.rocket.chat/docs/manage-personal-access-tokens",
+  "help": [
+    "点你的头像 → 个人资料 → 个人访问令牌，起个名字，点添加。要输入一次密码或两步验证码。",
+    "把显示出来的令牌和用户 ID 填到下面。它们只显示一次。",
+    "没有「个人访问令牌」这一项，就请管理员给你的账号 create-personal-access-tokens 权限。",
+    "发消息和读文件不用另外开权限：你的账号能做的，令牌都能做。"
+  ],
+  "fields": [
+    {"key": "server", "label": "服务器地址", "server": true, "placeholder": "https://chat.example.com"},
+    {"key": "user_id", "label": "用户 ID"},
+    {"key": "token", "label": "个人访问令牌", "kind": "secret"}
+  ]
+}

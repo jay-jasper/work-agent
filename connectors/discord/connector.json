@@ -1,0 +1,19 @@
+{
+  "name": "discord",
+  "title": "Discord",
+  "group": "group",
+  "about": "你的机器人所在服务器里、它看得到的频道和讨论串的所有消息，和别人私聊它的消息。收不到你自己账号的私聊。离线时漏掉的会补上，只有离线期间第一次私聊它的人除外。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://docs.discord.com/developers/quick-start/getting-started",
+  "help": [
+    "在 discord.com/developers/applications 点 New Application 新建一个应用，打开左边的 Bot 页。",
+    "在 Privileged Gateway Intents 里打开 Message Content Intent 并保存。不打开就连不上。",
+    "点 Reset Token，把得到的 token 填到下面。它只显示一次。",
+    "在 OAuth2 → URL Generator 里勾 bot，下面的权限勾 View Channels 和 Read Message History（想从工作站里用机器人的名义回消息，再勾 Send Messages 和 Send Messages in Threads；读图片和文件不用另外的权限），打开生成的网址，把机器人加进服务器。只有能管理服务器的人才加得了。",
+    "机器人看不到的私密频道，要在频道的权限里把它加进去。"
+  ],
+  "fields": [
+    {"key": "token", "label": "机器人 token", "kind": "secret"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "kakaotalk",
+  "title": "KakaoTalk",
+  "group": "public",
+  "about": "别人在 KakaoTalk 频道里对你的聊天机器人说的话。收不到你自己账号的聊天，也收不到任何群。机器人每次都要回一句，回什么由你在 Kakao 后台写好，这里不改。这台电脑离线时说的话收不到，Kakao 不补发。",
+  "docs": "https://kakaobusiness.gitbook.io/main/tool/chatbot/skill_guide/make_skill",
+  "help": [
+    "在 business.kakao.com 建一个 KakaoTalk 频道，再在 챗봇 관리자센터（聊天机器人后台）新建机器人，并在设置里把它连到这个频道。",
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel）。",
+    "在后台的 스킬（Skill）里新建一个：URL 填公网地址，헤더값 입력（请求头）的名字填 x-api-key，值填下面的「密钥」。Kakao 不给请求签名，只能靠它挡住别人伪造的消息。",
+    "打开 폴백 블록（兜底的块），在 파라미터 설정（参数设置）里选这个 Skill。봇 응답（回复）选文字，写一句给对方看的话，例如「已收到」。不要选 스킬데이터 사용。",
+    "其他的块也想收到，就在那些块里也选上这个 Skill。最后点 배포（发布）。"
+  ],
+  "fields": [
+    {"key": "secret", "label": "密钥", "kind": "secret", "help": "自己想一串至少 16 位的随机字母和数字，两边填一样的。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8783", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "Preserve", "moduleResolution": "bundler", "lib": ["ESNext"], "types": ["bun"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noImplicitOverride": true, "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true, "noUnusedParameters": true, "verbatimModuleSyntax": true, "allowImportingTsExtensions": true,
+    "noEmit": true, "skipLibCheck": true,
+    "paths": {"work-agent/connector": ["./src/connect/kit.ts"], "work-agent/chatsdk": ["./src/connect/chatsdk.ts"]}
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "connectors/*/*.ts"],
+  "exclude": ["src/ui"]
+}

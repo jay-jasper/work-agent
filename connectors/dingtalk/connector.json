@@ -1,0 +1,22 @@
+{
+  "name": "dingtalk",
+  "title": "钉钉",
+  "group": "bot",
+  "about": "别人单独发给你的机器人的消息，和群里 @ 它的消息。群里没有 @ 它的收不到，你和同事的聊天也收不到。语音、视频、文件只有单聊里的收得到。这台电脑离线时发的消息可能收不到。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://open.dingtalk.com/document/orgapp/receive-message",
+  "help": [
+    "要在一个钉钉组织里有开发者权限，没有就请管理员给，或者自己新建一个组织。",
+    "在 open-dev.dingtalk.com 新建一个「企业内部应用」，在 添加应用能力 里加上「机器人」。",
+    "机器人的「消息接收模式」选 Stream 模式，点发布。再到 版本管理与发布 里发布应用，选好谁能用它。",
+    "在 凭证与基础信息 里把 Client ID 和 Client Secret 复制到下面。",
+    "想从这里回消息，或者想收图片和文件：在 权限管理 里加上「企业内机器人发送消息权限」，再发布一次。只收文字不用它。回的话以机器人的名义发出，单聊只能回给组织里的人。",
+    "单独给机器人发一句话，或者把它加进群里 @ 它。",
+    "标准版的组织每月能用的接口次数有限，用完以后钉钉只送来消息的壳，没有内容。"
+  ],
+  "fields": [
+    {"key": "client_id", "label": "Client ID", "kind": "text", "help": "以前叫 AppKey。"},
+    {"key": "client_secret", "label": "Client Secret", "kind": "secret", "help": "以前叫 AppSecret。"}
+  ]
+}

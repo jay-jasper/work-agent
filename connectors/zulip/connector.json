@@ -1,0 +1,19 @@
+{
+  "name": "zulip",
+  "title": "Zulip",
+  "group": "own",
+  "about": "你订阅的频道和你的私聊，马上收到。话题的名字记在讨论串里。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://zulip.com/api/api-keys",
+  "help": [
+    "点右上角的头像 → 设置 → 账号与隐私 → API 密钥，点「显示/更改你的 API 密钥」，输入密码。",
+    "把服务器地址、邮箱和密钥填到下面。邮箱要用那里下载的 zuliprc 文件里写的那个，它可能和你平时用的不一样。",
+    "发消息和读文件不用另外开权限：你的账号能做的，密钥都能做。"
+  ],
+  "fields": [
+    {"key": "server", "label": "服务器地址", "server": true, "placeholder": "https://your-org.zulipchat.com"},
+    {"key": "email", "label": "邮箱"},
+    {"key": "key", "label": "API 密钥", "kind": "secret"}
+  ]
+}

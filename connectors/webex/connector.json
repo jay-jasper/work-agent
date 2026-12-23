@@ -1,0 +1,22 @@
+{
+  "name": "webex",
+  "title": "Webex",
+  "group": "public",
+  "about": "别人私聊你的 Webex 机器人的消息，和群组空间里 @ 它的消息；没有 @ 它的收不到。收不到你自己账号的消息。电脑关着或公网地址断了时漏掉的，会每 5 分钟补一次。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developer.webex.com/docs/bots",
+  "help": [
+    "在 developer.webex.com 登录，点头像里的 My Webex Apps，新建一个 Bot，复制 Bot access token。它只显示一次。",
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。再自己想一串长的密钥，填到下面。",
+    "先在这里保存并连上，再打开 developer.webex.com/docs/api/v1/webhooks/create-a-webhook，把右边的 token 换成机器人的 token。",
+    "在那一页填 name（随意）、targetUrl（你的公网地址）、resource 填 messages、event 填 created、secret 填同一串密钥，点 Run。",
+    "把机器人加进要收消息的空间，或者直接私聊它。从工作站里回消息用的是机器人的名义。发消息和读文件不用另外开权限。",
+    "公网地址断得太久，Webex 会停用这个 webhook，消息就只能等 5 分钟一次的补漏。要马上收到，就重新建一个。"
+  ],
+  "fields": [
+    {"key": "token", "label": "机器人的 access token", "kind": "secret"},
+    {"key": "secret", "label": "Webhook 密钥", "kind": "secret", "help": "自己想一串，和建 webhook 时填的 secret 一样。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8784", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

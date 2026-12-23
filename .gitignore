@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.bun-build
+# What the workstation keeps on this computer
+/config/config.yaml
+/data/
+/reports/
+*.db
+*.db-shm
+*.db-wal
+*.session*
+.env
+# Notes and plans of the author, which stay on this computer
+/docs/superpowers/
+/.superpowers/

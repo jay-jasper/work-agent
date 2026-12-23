@@ -1,0 +1,21 @@
+{
+  "name": "email",
+  "title": "邮箱（IMAP）",
+  "group": "other",
+  "about": "收件箱里的新邮件。只读，不会标成已读。直接写给你的邮件算找你的，订阅和群发的不算。Outlook.com 和 Microsoft 365 已经不许用密码收信，连不上。",
+  "files": true,
+  "docs": "https://support.google.com/accounts/answer/185833",
+  "help": [
+    "Gmail：先打开两步验证，再到 myaccount.google.com/apppasswords 生成一个应用专用密码。服务器填 imap.gmail.com。",
+    "QQ 邮箱：在网页版的设置里打开 IMAP/SMTP 服务，按提示验证后会得到一个授权码。服务器填 imap.qq.com。",
+    "163 邮箱：在网页版的设置 → POP3/SMTP/IMAP 里打开 IMAP/SMTP 服务，按提示验证后会得到一个授权码。服务器填 imap.163.com。",
+    "下面的密码填应用专用密码或授权码，不是你登录网页的密码。别的邮箱问管理员要 IMAP 服务器的地址。"
+  ],
+  "fields": [
+    {"key": "server", "label": "IMAP 服务器", "server": true, "placeholder": "imap.gmail.com"},
+    {"key": "port", "label": "端口", "kind": "number", "default": "993", "help": "993 一开始就加密，别的端口用 STARTTLS 加密。"},
+    {"key": "user", "account": true, "label": "邮箱地址", "placeholder": "you@example.com"},
+    {"key": "password", "label": "应用专用密码或授权码", "kind": "secret"},
+    {"key": "folder", "account": true, "label": "文件夹", "default": "INBOX", "help": "INBOX 就是收件箱。"}
+  ]
+}

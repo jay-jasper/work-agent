@@ -1,0 +1,19 @@
+{
+  "name": "zoom",
+  "title": "Zoom Team Chat",
+  "group": "public",
+  "about": "别人私聊你的 Zoom 聊天机器人的消息，和频道里 @ 它或用斜杠命令叫它的消息；其他的收不到。收不到你自己账号的消息，也收不到会议里的聊天。电脑关着时的消息，Zoom 只在约一个半小时内重发三次，之后就没有了。",
+  "docs": "https://developers.zoom.us/docs/chat/capabilities/",
+  "help": [
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。",
+    "在 marketplace.zoom.us 点 Develop、Build App，选 General App。可能要管理员允许。",
+    "在 Features 的 Access 里复制 Secret Token，填到下面，保存并连上。Zoom 验证地址时这里必须已经连上。",
+    "在 Features 的 Surface 里选 Team Chat，打开 Team Chat Subscription，把 Bot Endpoint URL 填成你的公网地址，并点 Validate。",
+    "在同一处填一个 Slash Command，并打开 App supports @mention，这样频道里 @ 它的消息才会来。",
+    "在 Local Test 里把应用装到你的账号，再把它加进要收消息的频道。频道里 @ 它要 Pro 以上的套餐。"
+  ],
+  "fields": [
+    {"key": "secret", "label": "Secret Token", "kind": "secret", "help": "是 Secret Token，不是 Client Secret。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8785", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

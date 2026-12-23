@@ -1,0 +1,19 @@
+{
+  "name": "sms",
+  "title": "短信（Twilio）",
+  "group": "other",
+  "about": "别人发到你的 Twilio 号码的短信和彩信，每半分钟查一次。回的短信从那个 Twilio 号码发出，每条都要花钱。收不到你手机 SIM 卡上的短信。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://www.twilio.com/docs/iam/api-keys/keys-in-console",
+  "help": [
+    "你要先有一个能收短信的 Twilio 号码。登录 console.twilio.com，首页的 Account Info 里有 Account SID（AC 开头）。",
+    "打开 API keys & auth tokens，点 Create API key。类型选 Restricted，勾 Messaging 里 messages 的 list 和 messages.media 的 list。想从工作站里回短信，再勾 messages 的 read 和 create；想读图片和文件，再勾 messages.media 的 read。嫌麻烦可以选 Standard，但它什么都能做，也能花你的钱。",
+    "把 API key 的 SID（SK 开头）和 Secret 填到下面。Secret 只显示一次。"
+  ],
+  "fields": [
+    {"key": "account", "label": "Account SID", "placeholder": "AC"},
+    {"key": "key", "label": "API key SID", "placeholder": "SK"},
+    {"key": "secret", "label": "API key Secret", "kind": "secret"}
+  ]
+}

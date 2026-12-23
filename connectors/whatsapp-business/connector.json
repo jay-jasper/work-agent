@@ -1,0 +1,25 @@
+{
+  "name": "whatsapp-business",
+  "title": "WhatsApp Business",
+  "group": "public",
+  "about": "别人发给你的 WhatsApp 商业号码（Cloud API）的消息，每条都收。收不到你自己 WhatsApp 账号的消息，那个请用“WhatsApp”。普通群聊收不到，只有官方认证商家用接口建的群可以。电脑关着时的消息，最多 7 天内会重发。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started",
+  "help": [
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。",
+    "在 developers.facebook.com 新建应用，加上 WhatsApp。API Setup 页有电话号码 ID（Phone number ID），应用设置的“基本”里有应用密钥（App secret）。",
+    "在 business.facebook.com 的设置里新建系统用户，把应用和 WhatsApp 账号分给它，再生成永久口令，权限勾 whatsapp_business_messaging 和 whatsapp_business_management。",
+    "自己想一串验证口令，和上面几个一起填到下面，保存并连上。Meta 验证地址时这里必须已经连上。",
+    "回到应用里 WhatsApp 的 Configuration，回调网址填公网地址，验证口令填同一串，订阅 messages。",
+    "应用要发布（Live），不然只会收到测试消息。",
+    "从工作站里回消息和收文件不用另外设置，回的消息以商业号码的名义发出。对方最后一条消息过了 24 小时，WhatsApp 就不让再回，要等对方再发来一条。"
+  ],
+  "fields": [
+    {"key": "phone_number_id", "label": "电话号码 ID", "placeholder": "106540352242922", "help": "是 Phone number ID，不是电话号码。"},
+    {"key": "token", "label": "访问口令（Access token）", "kind": "secret", "help": "用系统用户的永久口令，API Setup 页的临时口令 24 小时就过期。"},
+    {"key": "secret", "label": "应用密钥（App secret）", "kind": "secret"},
+    {"key": "verify", "label": "验证口令（Verify token）", "kind": "secret", "help": "自己想一串，和 Meta 那边填的一样。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8786", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

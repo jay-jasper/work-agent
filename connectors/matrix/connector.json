@@ -1,0 +1,19 @@
+{
+  "name": "matrix",
+  "title": "Matrix / Element",
+  "group": "own",
+  "about": "你加入的房间和私聊，马上收到。端到端加密的房间只知道来了消息，看不到内容，也不能从这里回；Element 里的私聊默认就是加密的。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://spec.matrix.org/latest/client-server-api/#client-authentication",
+  "help": [
+    "在 Element 里打开「设置」→「帮助及关于」，在最下面的「高级」里找到家服务器的地址，填到下面。",
+    "自己搭的老服务器：同一处就有访问令牌，填到下面。最好另开一个无痕窗口登录一次，拿那里的令牌，然后直接关掉窗口；在 Element 里点退出，它的令牌就没用了。",
+    "matrix.org 和用了新登录系统的服务器：Element 里的令牌几分钟就过期，要在终端里另外登录一次（换成你的服务器地址、用户名和密码）：curl -X POST https://matrix-client.matrix.org/_matrix/client/v3/login -d '{\"type\":\"m.login.password\",\"identifier\":{\"type\":\"m.id.user\",\"user\":\"用户名\"},\"password\":\"密码\",\"initial_device_display_name\":\"work-agent\"}'。把返回的 access_token 填到下面。密码会留在终端的历史记录里，用完删掉。",
+    "令牌能完全控制你的账号，不要给别人。发消息和读文件用的也是它，不用另外开权限。"
+  ],
+  "fields": [
+    {"key": "server", "label": "家服务器地址", "server": true, "placeholder": "https://matrix-client.matrix.org", "help": "是「帮助及关于」里写的那个，不一定是 @你:后面的那一段。"},
+    {"key": "token", "label": "访问令牌", "kind": "secret"}
+  ]
+}

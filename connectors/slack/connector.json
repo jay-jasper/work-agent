@@ -1,0 +1,19 @@
+{
+  "name": "slack",
+  "title": "Slack",
+  "group": "own",
+  "about": "你能看到的频道、群和私聊。讨论串里的回复要另填应用 token 才收得到。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://docs.slack.dev/authentication/tokens",
+  "help": [
+    "在 api.slack.com/apps 新建一个应用（From scratch），选你的工作区。公司的工作区可能要管理员批准。",
+    "在 OAuth & Permissions 的 User Token Scopes 里加上 channels:read、groups:read、im:read、mpim:read、channels:history、groups:history、im:history、mpim:history、users:read，再安装到工作区。想从工作站里回消息，再加 chat:write；想读图片和文件，再加 files:read。",
+    "把 User OAuth Token（xoxp- 开头）填到下面。",
+    "想马上收到，也想收到讨论串里的回复：打开 Socket Mode，生成带 connections:write 的应用 token（xapp- 开头），在 Event Subscriptions 的 Subscribe to events on behalf of users 里加上 message.channels、message.groups、message.im、message.mpim，再重新安装一次。"
+  ],
+  "fields": [
+    {"key": "token", "label": "用户 token", "kind": "secret", "placeholder": "xoxp-"},
+    {"key": "app_token", "label": "应用 token", "kind": "secret", "optional": true, "placeholder": "xapp-", "help": "不填就每分钟查一次。"}
+  ]
+}

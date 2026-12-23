@@ -1,0 +1,21 @@
+{
+  "name": "viber",
+  "title": "Viber",
+  "group": "public",
+  "about": "别人发给你的 Viber 机器人的消息。收不到你自己账号的聊天，也收不到群。2024 年 2 月起新机器人要向 Viber 或它的代理商申请并签合同，每个每月 115 欧元；以前建的可以继续用。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developers.viber.com/docs/api/rest-bot-api/",
+  "help": [
+    "没有机器人的，先按 help.viber.com 的说明申请商用机器人。",
+    "在手机 Viber 里打开 更多 → 设置 → 机器人（Bots）→ 编辑信息，复制里面的 app key，填到下面的 token。",
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），证书要是正式的。填到下面。",
+    "启用时会自动把这个地址登记到 Viber。机器人原来连着别的程序的话，会改成连这里。",
+    "从工作站里回消息和收文件不用另外设置，回的消息以机器人的名义发出。只能发给订阅了机器人的人，可能要按合同付费。文件只在收到后一小时内能下载。"
+  ],
+  "fields": [
+    {"key": "token", "label": "token", "kind": "secret"},
+    {"key": "url", "label": "公网地址", "kind": "text", "placeholder": "https://viber.example.com"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8782", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

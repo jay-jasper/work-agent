@@ -1,0 +1,21 @@
+{
+  "name": "telegram",
+  "title": "Telegram",
+  "group": "own",
+  "about": "你自己账号的私聊、群和频道，马上收到。频道也收，但不算点了你。加密聊天（Secret Chat）收不到。",
+  "risk": "Telegram 会留意用非官方程序登录的账号。这里平时只收，你自己点了发送才会发一条；用来刷消息、拉人的账号会被封。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://core.telegram.org/api/obtaining_api_id",
+  "help": [
+    "用手机号登录 my.telegram.org，验证码会发到你的 Telegram 里。",
+    "点 API development tools，填 App title 和 Short name（随便写，英文），平台选 Desktop，点 Create application。",
+    "把页面上的 App api_id 和 App api_hash 填到下面。api_hash 不要给别人，它换不了。",
+    "启用以后会让你输入验证码；设了两步验证的，再输入那个密码。登录后 Telegram 的「设备」里会多出一个 work-agent。"
+  ],
+  "fields": [
+    {"key": "api_id", "label": "api_id", "kind": "number"},
+    {"key": "api_hash", "label": "api_hash", "kind": "secret"},
+    {"key": "phone", "account": true, "label": "手机号", "placeholder": "+8613800000000", "help": "要带国家区号。"}
+  ]
+}

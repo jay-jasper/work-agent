@@ -1,0 +1,8 @@
+{
+  "name": "connector-email",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "imapflow": "2.15.1"
+  }
+}

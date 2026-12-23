@@ -1,0 +1,25 @@
+{
+  "name": "gchat",
+  "title": "Google Chat",
+  "group": "public",
+  "about": "别人私聊你的 Google Chat 应用的消息，和聊天室里 @ 它的消息；没有 @ 它的收不到。收不到你自己账号的消息。电脑关着时的消息，Google 只在几分钟内重发几次，之后就没有了。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developers.google.com/workspace/chat/configure-chat-api",
+  "help": [
+    "要有公司或学校的 Google Workspace 账号，个人 Gmail 不能建 Chat 应用。",
+    "准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。",
+    "在 console.cloud.google.com 新建项目，记下项目编号（Project number），启用 Google Chat API。",
+    "把下面几项填好，保存并连上。",
+    "在 Google Chat API 的 Configuration 页填应用的名字、头像和说明，勾选 Join spaces and group conversations。",
+    "同一页的 Connection settings 选 HTTP endpoint URL，填公网地址；Authentication Audience 也选 HTTP endpoint URL。地址要和下面填的一字不差。",
+    "在 Visibility 里填能用它的人，保存。然后在 Google Chat 里搜应用的名字，私聊它，或把它加进聊天室。",
+    "想从这里回消息，或者想收图片和文件：在同一个项目的 IAM & Admin → Service Accounts 新建一个服务账号（不用给它任何角色），在 Keys 里新建 JSON 密钥，把下载的文件的全部内容填到下面。只收文字不用它；公司可能不许建密钥，要问管理员。回的话以应用的名义发出，Google 云端硬盘里的文件收不到。"
+  ],
+  "fields": [
+    {"key": "project_number", "label": "项目编号", "placeholder": "123456789012", "help": "是一串数字的 Project number，不是项目 ID。用来确认消息真是 Google 发的。"},
+    {"key": "endpoint", "label": "公网地址", "placeholder": "https://chat.example.com/", "help": "和 Google 那边填的 HTTP endpoint URL 一字不差，包括末尾有没有斜杠。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8783", "help": "公网地址要转到 127.0.0.1 的这个端口。"},
+    {"key": "key", "label": "服务账号密钥", "kind": "secret", "optional": true, "help": "JSON 文件的全部内容。只有回消息、收图片和文件才要。"}
+  ]
+}

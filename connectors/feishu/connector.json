@@ -1,0 +1,22 @@
+{
+  "name": "feishu",
+  "title": "飞书 / Lark",
+  "group": "group",
+  "about": "机器人所在群的消息，每分钟查一次。收不到你的私聊；普通群里话题的回复只收得到第一条。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://open.feishu.cn/document/server-docs/im-v1/message/list",
+  "help": [
+    "在 open.feishu.cn（Lark 是 open.larksuite.com）的开发者后台新建一个企业自建应用，在「添加应用能力」里加上机器人。",
+    "在「权限管理」里开通：查看群信息 im:chat:read、获取单聊、群组消息 im:message:readonly、获取群组中所有消息 im:message.group_msg。想看到发送者的名字，再开通 contact:contact.base:readonly 和 contact:user.base:readonly，并把通讯录权限范围设成全部成员。想从工作站里用机器人的名义回消息，再开通以应用的身份发消息 im:message:send_as_bot；读图片和文件不用另外的权限。",
+    "创建版本并发布，等企业管理员批准。改了权限也要重新发布一次。",
+    "把机器人加进要收消息的群：群设置 → 群机器人 → 添加机器人。",
+    "在「凭证与基础信息」里找到 App ID 和 App Secret，填到下面。"
+  ],
+  "fields": [
+    {"key": "host", "label": "服务器地址", "server": true, "default": "https://open.feishu.cn", "help": "飞书不用改。Lark 改成 https://open.larksuite.com。"},
+    {"key": "app_id", "label": "App ID", "placeholder": "cli_"},
+    {"key": "me", "label": "你的名字或 open_id", "optional": true, "help": "和飞书里显示的名字一样，用来认出哪些是你发的、哪些点了你。有同名的人就填 open_id（ou_ 开头）。"},
+    {"key": "app_secret", "label": "App Secret", "kind": "secret"}
+  ]
+}

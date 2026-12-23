@@ -1,0 +1,8 @@
+{
+  "name": "connector-zalo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "zca-js": "2.4.0"
+  }
+}

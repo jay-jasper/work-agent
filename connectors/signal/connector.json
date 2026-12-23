@@ -1,0 +1,18 @@
+{
+  "name": "signal",
+  "title": "Signal",
+  "group": "own",
+  "about": "你的 Signal 收到的群聊和私聊。它像电脑版 Signal 一样，是你账号上的一台关联设备。关着的时候错过的消息，下次打开会补上。不会标成已读，也不下载文件。",
+  "risk": "Signal 没有给别的程序用的接口，这里用的是非官方的 signal-cli。Signal 可能不许这样用，或者改了协议让它连不上。signal-cli 要经常更新，发布超过三个月的版本可能会失效。能读到这台电脑上文件的程序，也能读到这台关联设备的密钥。",
+  "sends": "user",
+  "docs": "https://github.com/AsamK/signal-cli",
+  "help": [
+    "先装 signal-cli。Mac 上在终端里运行 brew install signal-cli，别的系统看上面的文档。它需要 Java。",
+    "打开连接器，等下面出现二维码。第一次启动要几秒钟。",
+    "在手机的 Signal 里打开 设置 → 已关联的设备 → 关联新设备，扫这个二维码。两分钟内没扫会换一个新的。",
+    "不想用了，在手机的同一个地方把 work-agent 取消关联。"
+  ],
+  "fields": [
+    {"key": "path", "label": "signal-cli 的位置", "optional": true, "placeholder": "/opt/homebrew/bin/signal-cli", "help": "终端里能直接运行 signal-cli 就不用填。"}
+  ]
+}

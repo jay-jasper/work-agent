@@ -1,0 +1,19 @@
+{
+  "name": "mattermost",
+  "title": "Mattermost",
+  "group": "own",
+  "about": "你所在的频道、群和私聊，每分钟查一次。不会让你显示成在线。",
+  "sends": "user",
+  "files": true,
+  "docs": "https://developers.mattermost.com/integrate/reference/personal-access-token/",
+  "help": [
+    "点你的头像 → 个人资料 → 安全 → 个人访问令牌，创建一个，把令牌填到下面。它只显示一次。",
+    "没有「个人访问令牌」这一项，就请管理员在系统控制台里打开它，并允许你的账号创建。",
+    "令牌可能有到期的日子，到期后要重新填。",
+    "发消息和读文件不用另外开权限：你的账号能做的，令牌都能做。"
+  ],
+  "fields": [
+    {"key": "server", "label": "服务器地址", "server": true, "placeholder": "https://chat.example.com", "help": "要 Mattermost 6.1 或更新。"},
+    {"key": "token", "label": "个人访问令牌", "kind": "secret"}
+  ]
+}

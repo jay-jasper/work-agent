@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>工作站</title>
+<script src="/app.js"></script>
+<script src="/desk.js"></script>
+<script src="/find.js"></script>
+<script src="/work.js"></script>
+<script src="/pages.js"></script>
+<script src="/manage.js"></script>
+<script src="/story.js"></script>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg class="off" aria-hidden="true"><symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></symbol><symbol id="i-automation" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 12a7 7 0 0 1-12 5l-2-2"/><path d="M19 4.5V9h-4.5M5 19.5V15h4.5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.5h9M17 7.5h3M4 16.5h3M11 16.5h9"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="16.5" r="2"/></symbol><symbol id="i-sessions" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m7.5 10 2.5 2-2.5 2M12.5 14.5H16"/></symbol><symbol id="i-pages" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></symbol><symbol id="i-ask" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-3.8 15L4 20l1-4.2A8 8 0 0 1 12 4z"/><path d="M9.8 10a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .7-1 1.4M12 16.2v.1"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4.5 13.5 6.6 6a2 2 0 0 1 1.9-1.5h7A2 2 0 0 1 17.4 6l2.1 7.5V17a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 17z"/><path d="M4.5 13.5H9a3 3 0 0 0 6 0h4.5"/></symbol><symbol id="i-todos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></symbol><symbol id="i-messages" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V18a2.5 2.5 0 0 1-2.5 2.5h-8.5A2.5 2.5 0 0 1 4.5 18V6A2.5 2.5 0 0 1 7 3.5z"/><path d="M8.5 12h6M8.5 15.5h4"/></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4L9 19l-4.5.5L5 15z"/><path d="m13 7 4 4"/></symbol><symbol id="i-agent" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V4.5"/><path d="M9.5 12.5v2M14.5 12.5v2"/><circle cx="12" cy="3.8" r="1"/></symbol><symbol id="i-repos" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-6 3-9.5 6"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-looks" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a2.5 2.5 0 0 0 2.5-2.8C20 7.3 16.5 3.5 12 3.5z"/><circle cx="8" cy="11" r=".6"/><circle cx="11" cy="7.5" r=".6"/><circle cx="15.5" cy="9" r=".6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16.5" rx="3"/><path d="m8.5 12.5 2.4 2.4 4.6-5"/></symbol><symbol id="i-you" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.7"/><path d="M5 19.5c.8-3.6 3.6-5.3 7-5.3s6.200 1.700 7 5.300"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8.500 7.500-4.500 4.500 4.500 4.500M15.500 7.500l4.500 4.500-4.500 4.500M13.300 5.500l-2.600 13"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12c2.200-4 5.300-6 9-6s6.800 2 9 6c-2.200 4-5.300 6-9 6s-6.800-2-9-6z"/><circle cx="12" cy="12" r="2.700"/></symbol><symbol id="i-merge" viewBox="0 0 24 24"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="14" r="2"/><path d="M7 8v8M7 8c.500 4 4 6 8 6"/></symbol><symbol id="i-doubt" viewBox="0 0 24 24"><path d="M12 4 3.500 19h17z"/><path d="M12 10v4M12 16.500v.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></symbol></svg>
+<header class="bar">
+  <button type="button" class="new" id="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>记一笔</span><kbd>N</kbd></button>
+  <button type="button" class="looks" id="finder"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>搜索和命令</span><kbd>⌘K</kbd></button>
+  <nav aria-label="主导航">
+    <button type="button" data-go="today" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-today"/></svg><span>今天</span></button>
+    <button type="button" data-go="inbox"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><span>收件箱</span><b id="icount" class="count hot" hidden></b></button>
+    <button type="button" data-go="todos"><svg class="i" aria-hidden="true"><use href="#i-todos"/></svg><span>待办</span><b id="tcount" class="count" hidden></b></button>
+    <button type="button" data-go="messages"><svg class="i" aria-hidden="true"><use href="#i-messages"/></svg><span>消息</span></button>
+    <button type="button" data-go="report"><svg class="i" aria-hidden="true"><use href="#i-report"/></svg><span>日报</span></button>
+    <button type="button" data-go="notes"><svg class="i" aria-hidden="true"><use href="#i-notes"/></svg><span>笔记</span></button>
+    <button type="button" data-go="ask"><svg class="i" aria-hidden="true"><use href="#i-ask"/></svg><span>问资料</span></button>
+    <button type="button" data-go="pages"><svg class="i" aria-hidden="true"><use href="#i-pages"/></svg><span>知识库</span></button>
+    <hr>
+    <button type="button" data-go="agent"><svg class="i" aria-hidden="true"><use href="#i-agent"/></svg><span>agent</span><b id="lamp" class="count hot" hidden></b></button>
+    <button type="button" data-go="code"><svg class="i" aria-hidden="true"><use href="#i-repos"/></svg><span>代码</span></button>
+    <button type="button" data-go="sessions"><svg class="i" aria-hidden="true"><use href="#i-sessions"/></svg><span>会话</span></button>
+    <button type="button" data-go="automation"><svg class="i" aria-hidden="true"><use href="#i-automation"/></svg><span>自动化</span></button>
+    <button type="button" data-go="history"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg><span>记录</span></button>
+    <hr>
+    <button type="button" data-go="settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg><span>设置</span></button>
+  </nav>
+  <button type="button" class="looks" popovertarget="looks"><svg class="i" aria-hidden="true"><use href="#i-looks"/></svg><span>外观</span></button>
+</header>
+<div class="panel">
+<p id="net" role="status" hidden></p>
+
+<main id="today">
+  <div class="home">
+    <header class="hi"><p id="date"></p><h1 id="hello">正在连接…</h1><div id="chips"></div></header>
+    <section class="card" id="agenda" aria-labelledby="d4" hidden><h2 id="d4">今天的日程</h2><ul id="events" class="events"></ul></section>
+    <section class="card time" id="strip" aria-labelledby="d0" hidden><h2 id="d0">agent 的今天</h2><div class="graph"><svg id="chart2"></svg></div></section>
+    <div class="bento">
+      <section class="card mine" aria-labelledby="d1"><h2 id="d1">要你处理</h2><ul id="mine" class="rows"></ul>
+        <form id="quick"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><label class="off" for="qt">加一条待办</label><input id="qt" placeholder="加一条待办，回车保存" autocomplete="off"></form></section>
+      <section class="card" aria-labelledby="d2"><h2 id="d2">收件箱</h2><div id="mentions"></div></section>
+      <div class="stack">
+        <section class="card pad" aria-labelledby="d3"><h2 id="d3"><label for="pad">便签</label><small id="padstate" role="status"></small></h2><textarea id="pad" placeholder="随手写，自动保存"></textarea></section>
+        <section class="card" id="rstate"></section>
+      </div>
+    </div>
+  </div>
+</main>
+<main id="inbox" hidden><div class="page mail"><header class="tools"><h1>收件箱</h1><span class="sp"></span><div id="collect"></div></header><div id="box"></div></div></main>
+<main id="todos" hidden><div class="desk"><aside class="queue" aria-label="待办"><h1>待办</h1><fieldset id="tgroup" class="seg small"><legend class="off">怎么分组</legend><label><input type="radio" name="tgroup" value="due">时间</label><label><input type="radio" name="tgroup" value="project">项目</label><label><input type="radio" name="tgroup" value="status">状态</label></fieldset><div id="tlist"></div></aside><article class="file" id="tfile" tabindex="-1" aria-label="待办详情"></article></div></main>
+<main id="messages" hidden><div class="desk"><aside class="queue" aria-label="会话"><h1>消息</h1><div id="clist"></div></aside><article class="file" aria-label="消息">
+  <form class="search" id="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="off" for="q">搜消息</label><input id="q" type="search" placeholder="搜内容、人或群，回车"></form><div class="scroll" id="stream"></div></article></div></main>
+<main id="report" hidden><div class="page sheet">
+  <header class="tools"><h1>日报</h1><span class="chip" id="rnote" role="status"></span><span class="sp"></span>
+    <fieldset id="rmode" class="seg"><legend class="off">怎么显示</legend><label><input type="radio" name="rmode" value="view" checked>阅读</label><label><input type="radio" name="rmode" value="edit">编辑</label></fieldset>
+    <fieldset id="rkind" class="seg"><legend class="off">范围</legend><label><input type="radio" name="kind" value="daily" checked>当天</label><label><input type="radio" name="kind" value="weekly">近 7 天</label></fieldset>
+    <label class="off" for="rdate">日期</label><input type="date" id="rdate"></header>
+  <label class="off" for="rtext">日报内容</label><textarea id="rtext" hidden></textarea><div id="rview" tabindex="0"></div>
+  <footer class="tools"><button type="button" class="act go" id="rsave">保存</button><button type="button" class="act" id="rcopy">复制</button><button type="button" class="act" id="rfresh">重新生成</button><span class="sub">由消息、做完的待办和 agent 完成的任务在本机拼成，不发给任何模型。</span></footer>
+</div></main>
+<main id="notes" hidden><div class="desk"><aside class="queue" aria-label="笔记"><h1>笔记<button type="button" class="round" data-newnote aria-label="新笔记"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h1><div id="nlist"></div></aside><article class="file" id="nfile" aria-label="笔记内容">
+  <div class="write"><label class="off" for="nt">标题</label><input id="nt" placeholder="标题"><label class="off" for="nc">内容</label><textarea id="nc" placeholder="写点什么，自动保存"></textarea></div>
+  <footer class="decide"><div class="row" id="nacts"><button type="button" class="act" data-note="todo">记成待办</button><button type="button" class="act" data-note="agent">交给 agent</button><button type="button" class="act stop" data-note="delete">删除</button><span class="sp"></span><span class="sub" id="nstate" role="status"></span></div></footer></article></div></main>
+
+<main id="agent" hidden><div class="desk"><aside class="queue" aria-label="agent 任务"><h1>agent<button type="button" class="round" data-new aria-label="交给 agent 一件事"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h1><p id="say"></p><div id="queue"></div></aside>
+  <div class="right"><div class="graph" id="line"><svg id="chart"></svg><p class="legend"><span class="l-run">在干活</span><span class="l-ok">做完的</span><span class="l-you">等你</span><span class="l-back">退回去改</span></p></div><article class="file" id="file" tabindex="-1" aria-label="任务详情"></article></div></div></main>
+<main id="code" hidden><div class="desk"><aside class="queue" aria-label="仓库"><h1>代码</h1><div id="rlist"></div></aside><article class="file" id="cfile" aria-label="仓库"></article></div></main>
+<main id="sessions" class="page wide" hidden></main>
+<main id="ask" hidden><div class="page mail"><h1>问资料</h1>
+  <form id="askform"><label class="off" for="askq">问题</label><input id="askq" autocomplete="off" placeholder="问知识库、消息、待办、笔记和 agent 任务里的事"><button class="act go" id="asksend">问</button></form>
+  <label class="check"><input type="checkbox" id="askmodel"><span>让 Claude 组织成回答<small>勾上后，找到的最多 20 条原文会发给 Claude。不勾只在本机搜。</small></span></label>
+  <div id="answer" aria-live="polite"></div></div></main>
+<main id="pages" hidden><div class="desk"><aside class="queue" aria-label="知识库"><h1>知识库<button type="button" class="round" data-w="newpage" aria-label="写一页"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h1><div id="plist"></div></aside><article class="file" id="pfile" tabindex="-1" aria-label="页面"></article></div></main>
+<main id="automation" hidden><div class="desk"><aside class="queue" aria-label="自动化"><h1>自动化</h1><div id="alist"></div></aside><article class="file" id="afile" aria-label="详情"></article></div></main>
+<main id="settings" hidden><div class="desk"><aside class="queue" aria-label="设置"><h1>设置</h1><div id="slist"></div></aside><article class="file" id="sfile" tabindex="-1" aria-label="设置内容"></article></div></main>
+<main id="history" class="page" hidden></main>
+<main id="out" class="page" hidden>
+  <h1>请重新打开工作站</h1>
+  <p class="there">在电脑上打开 设置 / 手机，生成二维码，再用手机扫。</p>
+  <p class="here">为了不让 agent 替你拍板，工作站只认从你本机打开的链接，每个链接只能用一次。在终端运行：</p>
+  <pre class="here">work-agent flow ui</pre>
+</main>
+</div>
+
+<div id="looks" popover aria-label="外观">
+  <fieldset id="modes" class="seg"><legend class="off">明暗</legend></fieldset>
+  <fieldset id="themes"><legend>主题</legend></fieldset>
+</div>
+
+<dialog id="compose" aria-labelledby="ct"><form>
+  <header><h2 id="ct">记一笔</h2><fieldset id="kinds" class="seg"><legend class="off">记成什么</legend><label><input type="radio" name="as" value="todo">待办</label><label><input type="radio" name="as" value="note">笔记</label><label><input type="radio" name="as" value="agent">交给 agent</label></fieldset></header>
+  <label class="off" for="what">内容</label>
+  <textarea id="what" autofocus required></textarea>
+  <ul id="quotes" class="quotes"></ul>
+  <div id="fortodo" class="tools"><label>哪天 <input type="date" id="cdue"></label></div>
+  <ul id="shots" class="shots"></ul>
+  <div id="foragent"><p class="sub">先评估、写好验收测试，再来找你批准。批准前不会动业务代码。</p><label class="act" for="pickfile">加截图或日志</label><input class="off" type="file" id="pickfile" multiple accept="image/png,image/jpeg,image/gif,image/webp,text/plain,.log"><label class="off" for="where">在哪个仓库</label><select id="where" required></select><label class="off" for="tpl">用模板</label><select id="tpl"><option value="">不用模板</option></select></div>
+  <div id="fororder" class="tools"><label id="cafter">先做完 <select id="after"></select></label><label class="check"><input type="checkbox" id="urgent"><span>急，排前面</span></label></div>
+  <p class="wrong" id="cerr" role="alert"></p>
+  <div class="row"><span class="sub">⌘ 回车</span><span class="sp"></span><button type="button" class="act" id="ccancel">取消</button><button type="submit" class="act go" id="csend">记下</button></div>
+</form></dialog>
+<dialog id="reply" aria-labelledby="yt"><form>
+  <header><h2 id="yt">回消息</h2></header>
+  <ul id="yquote" class="quotes"></ul>
+  <label class="off" for="ytext">回复</label><textarea id="ytext" autofocus required maxlength="4000" placeholder="写回复。想让 Claude 起草，可以先写个大意。"></textarea>
+  <p class="sub" id="yas"></p>
+  <p class="wrong" id="yerr" role="alert"></p>
+  <div class="row"><button type="button" class="act" id="ydraft">起草</button><span class="sp"></span><button type="button" class="act" id="ycancel">先不回</button><button type="submit" class="act go" id="ysend">发送</button></div>
+</form></dialog>
+<dialog id="palette" aria-label="搜索和命令" closedby="any">
+  <div class="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><label class="off" for="pq">搜索和命令</label><input id="pq" autofocus autocomplete="off" placeholder="搜待办、消息、笔记、任务、仓库，或输入命令" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list"></div>
+  <ul id="hits" role="listbox" aria-label="结果"></ul>
+</dialog>
+<div id="later" popover aria-label="什么时候再提醒"></div>
+<div id="toast" popover="manual" role="status"></div>
+</body>
+</html>

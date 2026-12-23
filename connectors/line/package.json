@@ -1,0 +1,10 @@
+{
+  "name": "connector-line",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@chat-adapter/state-memory": "4.49.0",
+    "chat": "4.49.0",
+    "chat-adapter-line": "0.1.12"
+  }
+}

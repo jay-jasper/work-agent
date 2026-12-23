@@ -1,0 +1,25 @@
+{
+  "name": "messenger",
+  "title": "Messenger",
+  "group": "public",
+  "about": "别人发给你的 Facebook 公共主页的私信，每条都收。收不到你个人账号的消息，也没有群聊。电脑关着时的消息 Facebook 只重发一小会儿，会漏；连续失败约一小时后它会停掉推送，要重新订阅。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks",
+  "help": [
+    "要有一个你管理的 Facebook 公共主页，和一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。",
+    "在 developers.facebook.com 新建应用，加上 Messenger 用例。应用设置的“基本”里有应用密钥（App secret）。",
+    "在 Messenger API 设置里添加主页，给它生成访问口令（Page access token）。",
+    "自己想一串验证口令，和上面两个一起填到下面，保存并连上。Facebook 验证地址时这里必须已经连上。",
+    "回到 Messenger API 设置的 Webhooks，回调网址填公网地址，验证口令填同一串，再给主页订阅 messages。",
+    "应用没发布、没通过 pages_messaging 审核时，只有在应用里有角色的人发的消息会来。",
+    "公网地址断了一小时以上，要在 Webhooks 里重新给主页订阅 messages。",
+    "从工作站里回消息和收文件不用另外设置，回的消息以公共主页的名义发出。对方最后一条消息过了 24 小时，Facebook 就不让再回；没通过 pages_messaging 审核时，只能发给在应用里有角色的人。"
+  ],
+  "fields": [
+    {"key": "secret", "label": "应用密钥（App secret）", "kind": "secret"},
+    {"key": "token", "label": "主页访问口令（Page access token）", "kind": "secret"},
+    {"key": "verify", "label": "验证口令（Verify token）", "kind": "secret", "help": "自己想一串，和 Facebook 那边填的一样。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8787", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

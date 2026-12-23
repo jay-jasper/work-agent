@@ -1,0 +1,25 @@
+{
+  "name": "teams",
+  "title": "Microsoft Teams",
+  "group": "public",
+  "about": "别人私聊你的 Teams 机器人的消息，和群聊、频道里 @ 它的消息；没有 @ 它的收不到，除非应用另外要了读全部消息的权限。收不到你自己账号的消息。贴在消息里的图片能看，附的文件只有名字；群聊和频道里附的文件，Teams 不告诉机器人。电脑关着时的消息 Teams 不保证重发，可能会漏。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://learn.microsoft.com/en-us/azure/bot-service/bot-service-quickstart-registration",
+  "help": [
+    "要有能装自定义应用的公司或学校 Teams，个人版不行；可能要管理员同意。",
+    "先准备一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel）。路径随意，下面用 /api/messages。",
+    "在 portal.azure.com 新建 Azure Bot，应用类型选单租户（Single Tenant）。建好后在“配置”里，把“消息传递终结点”填成 https://你的地址/api/messages。",
+    "“配置”里有 Microsoft App ID 和租户 ID。点旁边的“管理密码”，新建一个客户端密码，马上复制它的“值”，离开页面就看不到了。",
+    "在 Azure Bot 的“频道”里加上 Microsoft Teams。",
+    "在 dev.teams.microsoft.com 新建一个应用，在 App features 里加 Bot，填上面的 App ID，勾选 Personal、Team、Group Chat，再安装到你的 Teams，并把它加进要收消息的群聊或团队。",
+    "想不 @ 也收到：在应用的权限里加上 ChannelMessage.Read.Group 和 ChatMessage.Read.Chat，重新安装。",
+    "从这里回的话以机器人的名义发出，不用另外的权限；频道里的会回在那条消息下面。看图片也不用另外的权限。"
+  ],
+  "fields": [
+    {"key": "app_id", "label": "应用 ID（Microsoft App ID）", "placeholder": "00000000-0000-0000-0000-000000000000"},
+    {"key": "password", "label": "客户端密码", "kind": "secret", "help": "填密码的“值”，不是“机密 ID”。"},
+    {"key": "tenant", "label": "租户 ID", "optional": true, "help": "单租户的机器人一定要填。以前建的多租户机器人留空。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8782", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

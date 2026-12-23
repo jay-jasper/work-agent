@@ -1,0 +1,25 @@
+{
+  "name": "instagram",
+  "title": "Instagram",
+  "group": "public",
+  "about": "别人发给你的 Instagram 专业账号（商家或创作者）的私信，每条都收。普通个人账号用不了，也没有群聊。电脑关着时的消息只重发一小会儿，会漏；连续失败约一小时后推送会被停掉，要重新订阅。",
+  "sends": "bot",
+  "files": true,
+  "docs": "https://developers.facebook.com/documentation/instagram-platform/webhooks",
+  "help": [
+    "要有 Instagram 专业账号，和一个转到这台电脑的 https 公网地址（例如 Cloudflare Tunnel），路径随意。",
+    "在 developers.facebook.com 新建应用，加上 Instagram，打开“API setup with Instagram login”。那一页上有 Instagram app secret。",
+    "在同一页添加你的账号，生成访问口令（Access token）。它 60 天后过期，到时要重新生成并填到这里。",
+    "自己想一串验证口令，和上面两个一起填到下面，保存并连上。验证地址时这里必须已经连上。",
+    "回到那一页的 Configure webhooks，回调网址填公网地址，验证口令填同一串，订阅 messages，再打开账号旁边的 Webhook 开关。",
+    "应用要发布（Live）才会收到消息；想收应用里没有角色的人的消息，可能还要通过 Meta 的审核。还是收不到，就看看 Instagram 手机应用的消息设置里有没有允许应用读消息。",
+    "公网地址断了一小时以上，要把账号旁边的 Webhook 开关关掉再打开。",
+    "从工作站里回消息和收文件不用另外设置，访问口令要有 instagram_business_manage_messages 权限。回的消息以这个专业账号的名义发出，一条最多 1000 字节，大约 330 个汉字。对方最后一条消息过了 24 小时，Instagram 就不让再回。"
+  ],
+  "fields": [
+    {"key": "secret", "label": "Instagram app secret", "kind": "secret", "help": "是 Instagram 那一页上的，不是应用设置“基本”里的。"},
+    {"key": "token", "label": "访问口令（Access token）", "kind": "secret"},
+    {"key": "verify", "label": "验证口令（Verify token）", "kind": "secret", "help": "自己想一串，和 Meta 那边填的一样。"},
+    {"key": "port", "label": "本机端口", "kind": "number", "default": "8788", "help": "公网地址要转到 127.0.0.1 的这个端口。"}
+  ]
+}

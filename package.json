@@ -1,0 +1,31 @@
+{
+  "name": "work-agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A personal workstation that takes coding tasks through assessment, approval, implementation, tests and review",
+  "engines": {
+    "bun": ">=1.5.0"
+  },
+  "scripts": {
+    "dev": "bun --no-env-file src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun compile src/cli.ts --aot-harden=proof-checks,bounds-checks --outfile dist/work-agent",
+    "test:native": "bun compile test/connect/native.ts --aot-harden=proof-checks,bounds-checks --outfile dist/connectors && NATIVE_CONNECTORS=$PWD/dist/connectors bun test test/connect"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "4.49.0",
+    "@types/bun": "^1.5.0",
+    "chat": "4.49.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "uqr": "0.1.3",
+    "yaml": "^2.9.1"
+  },
+  "workspaces": [
+    "connectors/*"
+  ]
+}
